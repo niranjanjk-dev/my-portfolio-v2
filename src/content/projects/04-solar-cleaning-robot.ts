@@ -10,11 +10,15 @@ const project: ProjectDefinition = {
   category: 'Robotics Project',
   role: 'Team Lead & Developer',
   period: 'Jan – Mar 2026',
+  videoUrl: 'https://drive.google.com/file/d/1lwwsHOELgB8wtftut2hoj6KAJbCF4P2i/view?usp=drive_link',
+  videoLabel: 'Working Demo', // optional,
   summary:
     'Designed a modular chassis with an adaptive hook mechanism and programmed an ESP32 for autonomous surface navigation across tilted solar panels.',
   tags: ['SolidWorks', 'ESP32', '3D CAD', 'Autonomous Navigation'],
   imageKeyword: 'solar-panel',
   heroFallbackKeyword: 'solar-panel',
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

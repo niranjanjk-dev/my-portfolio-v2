@@ -26,6 +26,10 @@ const project: ProjectDefinition = {
     'One or two concise sentences describing what you built and your specific contribution.',
   tags: ['ROS 2', 'C++', 'Python', 'Hardware'],
   imageKeyword: 'my-new-robot',
+  videoUrl: null,
+  videoLabel: null,
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

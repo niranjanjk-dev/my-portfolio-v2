@@ -65,9 +65,9 @@ const EXPERIENCE_CARDS: ExperienceCardData[] = [
     index: '04',
     keyword: 'bosch',
     quote:
-      'Selected Top 22 out of 156 international teams globally and traveled to Romania for the pre-finals. Engineered the Raspberry Pi, C++ and Python stack for lane detection, obstacle avoidance, and sign recognition.',
+      'Selected Top 22 out of 156 international teams globally and traveled to Romania for the pre-finals. Built real-time vehicle localization, traffic sign detection, and the live monitoring dashboard on Raspberry Pi.',
     name: 'Bosch FMC · Romania',
-    role: 'System Integration · May 2026',
+    role: 'Localization & Perception · May 2026',
     mark: 'TOP 22',
     positionClass: 'ml-auto mt-14 md:mt-16',
     travel: 190,
@@ -108,50 +108,65 @@ export default function Skills() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('[data-exp-card]');
+    const mm = gsap.matchMedia();
 
-      // Dynamic ease-in-out motion per card
-      cards.forEach((card, idx) => {
-        const cfg = EXPERIENCE_CARDS[idx];
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px)',
+        isMobile: '(max-width: 767px)',
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as {
+          isDesktop: boolean;
+          isMobile: boolean;
+        };
+        const cards = gsap.utils.toArray<HTMLElement>('[data-exp-card]');
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: cfg.scrubLag,
-          },
+        // Dynamic ease-in-out motion per card (gentler travel on mobile to prevent overlaps)
+        cards.forEach((card, idx) => {
+          const cfg = EXPERIENCE_CARDS[idx];
+          const travel = isDesktop ? cfg.travel : Math.round(cfg.travel * 0.25);
+          const tilt = isDesktop ? cfg.tilt : cfg.tilt * 0.4;
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: cfg.scrubLag,
+            },
+          });
+
+          tl.fromTo(
+            card,
+            {
+              y: travel,
+              scale: isDesktop ? 0.93 : 0.97,
+              rotation: tilt,
+              opacity: 0.75,
+            },
+            {
+              y: 0,
+              scale: 1,
+              rotation: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              duration: 0.45,
+            }
+          ).to(card, {
+            y: -travel * 0.75,
+            scale: isDesktop ? 0.96 : 0.98,
+            rotation: -tilt * 0.4,
+            opacity: 0.88,
+            ease: 'power2.inOut',
+            duration: 0.55,
+          });
         });
+      },
+      sectionRef
+    );
 
-        tl.fromTo(
-          card,
-          {
-            y: cfg.travel,
-            scale: 0.93,
-            rotation: cfg.tilt,
-            opacity: 0.7,
-          },
-          {
-            y: 0,
-            scale: 1,
-            rotation: 0,
-            opacity: 1,
-            ease: 'power2.out',
-            duration: 0.45,
-          }
-        ).to(card, {
-          y: -cfg.travel * 0.75,
-          scale: 0.96,
-          rotation: -cfg.tilt * 0.4,
-          opacity: 0.85,
-          ease: 'power2.inOut',
-          duration: 0.55,
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -161,34 +176,34 @@ export default function Skills() {
       className="relative border-t border-white/15 bg-black"
     >
       {/* Sticky pinned backdrop: completely stationary while cards scroll past, then moves together at the end */}
-      <div className="sticky top-0 z-10 flex h-screen flex-col items-center justify-center overflow-hidden px-4">
+      <div className="sticky top-0 z-10 flex h-[clamp(260px,52svh,440px)] flex-col items-center justify-center overflow-hidden px-4 sm:h-screen">
         <h2
           aria-hidden="true"
-          className="select-none font-['Inter_Tight',sans-serif] text-[clamp(3.8rem,15.5vw,14rem)] leading-[0.88] font-bold tracking-[-0.06em] whitespace-nowrap text-white"
+          className="select-none font-['Inter_Tight',sans-serif] text-[clamp(2.5rem,14.8vw,14rem)] leading-[0.88] font-bold tracking-[-0.06em] whitespace-nowrap text-white"
         >
           Experience
         </h2>
 
         <a
           href="#contact"
-          className="mt-10 inline-flex items-center justify-center rounded-full border border-white/80 bg-black/70 px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-white hover:text-black"
+          className="mt-6 inline-flex items-center justify-center rounded-full border border-white/80 bg-black/70 px-6 py-2 font-sans text-[11px] font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-white hover:text-black sm:mt-10 sm:px-7 sm:py-2.5 sm:text-xs"
         >
           Get in Touch
         </a>
       </div>
 
       {/* Organic scattered identical-size square cards gliding over the pinned headline */}
-      <div className="pointer-events-none relative z-20 mx-auto -mt-[46vh] w-full max-w-[1280px] px-5 pb-[12vh] sm:px-8">
+      <div className="pointer-events-none relative z-20 mx-auto -mt-[clamp(4rem,16vh,10rem)] w-full max-w-[1280px] space-y-5 px-4 pb-16 sm:-mt-[34vh] sm:px-8 sm:pb-[12vh] md:-mt-[46vh] md:space-y-0">
         {EXPERIENCE_CARDS.map((card) => {
           const thumbSrc = thumbMap[card.index];
           return (
             <article
               key={card.index}
               data-exp-card
-              className={`pointer-events-auto flex h-[325px] w-full max-w-[340px] flex-col justify-between rounded-[14px] border border-white/14 bg-black p-6 transition-colors duration-300 hover:border-white/30 will-change-transform ${card.positionClass}`}
+              className={`pointer-events-auto flex min-h-[clamp(230px,58vw,310px)] w-full max-w-[min(100%,340px)] flex-col justify-between rounded-[14px] border border-white/14 bg-black p-[clamp(1rem,4.2vw,1.5rem)] transition-colors duration-300 hover:border-white/30 will-change-transform max-md:mx-auto md:h-[325px] ${card.positionClass}`}
             >
               {/* Balanced crisp statement */}
-              <p className="font-sans text-[1.08rem] leading-[1.32] font-medium tracking-[-0.02em] text-white/95 sm:text-[1.12rem]">
+              <p className="font-sans text-[clamp(0.88rem,3.7vw,1.12rem)] leading-[1.34] font-medium tracking-[-0.02em] text-white/95">
                 {card.quote}
               </p>
 

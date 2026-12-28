@@ -5,17 +5,22 @@ const project: ProjectDefinition = {
   index: '02',
   featured: true,
   title: 'Bosch Future Mobility Challenge',
-  subtitle: 'Global Pre-Finals in Romania — selected Top 22 out of 156 international teams.',
+  subtitle:
+    'Global Pre-Finals in Romania — selected Top 22 out of 156 international teams.',
   organization: 'Global Pre-Finals · Romania',
   category: 'Global Competition',
-  role: 'Core Team Member & System Integration',
+  role: 'Localization, Sign Detection & Dashboard',
   period: 'May 2026',
   badge: 'Top 22 / 156',
+  videoUrl: 'https://drive.google.com/file/d/1_NgVzNw3tk8fhLIdjZXP5yFuvKrSFdg_/view?usp=drive_link',
+  videoLabel: 'Working Demo', // optional,
   summary:
-    'Developed the onboard autonomous vehicle software stack on Raspberry Pi (C++, Python) for real-time lane detection, obstacle avoidance, and sign recognition.',
-  tags: ['Raspberry Pi', 'C++', 'Python', 'System Integration'],
+    'Built real-time vehicle localization, traffic sign detection, and the live monitoring dashboard on Raspberry Pi (C++, Python) for end-to-end track runs.',
+  tags: ['Localization', 'Sign Detection', 'Dashboard', 'Raspberry Pi'],
   imageKeyword: 'bosch-romania',
   heroFallbackKeyword: 'bosch-romania',
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {
@@ -27,15 +32,15 @@ const project: ProjectDefinition = {
       {
         heading: 'The Challenge',
         paragraphs: [
-          'Delivering low-latency perception and reliable vehicle control simultaneously on constrained onboard hardware (Raspberry Pi) under varied lighting and dynamic track obstacles.',
+          'Maintaining accurate vehicle localization, low-latency traffic sign detection, and live telemetry visibility simultaneously on constrained onboard hardware (Raspberry Pi) under varied track lighting.',
         ],
       },
       {
-        heading: 'Engineering & Execution',
+        heading: 'What I Built',
         bullets: [
-          'Engineered the onboard autonomous software stack using C++ and Python on Raspberry Pi.',
-          'Implemented real-time lane detection, obstacle avoidance, and traffic sign recognition pipelines.',
-          'Handled end-to-end hardware-software integration and pre-finals track calibration in Romania.',
+          'Vehicle Localization — tracked real-time position and orientation for reliable track navigation.',
+          'Sign Detection — implemented real-time traffic sign recognition pipelines using Python & C++.',
+          'Live Dashboard — built a monitoring interface to visualize vehicle state, detections, and telemetry during testing and pre-finals runs in Romania.',
         ],
       },
       {

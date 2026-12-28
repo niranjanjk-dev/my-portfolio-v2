@@ -17,7 +17,7 @@ export interface ProjectDefinition {
   /** Show on the Home page "Featured Works" grid? (All projects still show in #/gallery) */
   featured?: boolean;
   /** Optional status pill for prototypes, e.g. "Ongoing", "Prototype", "Completed" */
-  status?: string;
+  status?: string | null;
   /** Project title */
   title: string;
   /** Individual subtitle shown under the title (custom per project!) */
@@ -31,7 +31,7 @@ export interface ProjectDefinition {
   /** Time period, e.g. "Dec 2026" */
   period: string;
   /** Optional achievement badge, e.g. "2nd Place", "Top 22 / 156" */
-  badge?: string;
+  badge?: string | null;
   /** Short 1-2 line card summary */
   summary: string;
   /** Tech stack & focus tags */
@@ -42,7 +42,15 @@ export interface ProjectDefinition {
    */
   imageKeyword: string;
   /** Optional fallback keyword inside `src/assets/hero/` */
-  heroFallbackKeyword?: string;
+  heroFallbackKeyword?: string | null;
+  /** Optional demo video URL (YouTube unlisted/public recommended, Google Drive link, or direct .mp4). Use null if none. */
+  videoUrl?: string | null;
+  /** Optional label above the video preview (defaults to "Working Demo"). Use null if none. */
+  videoLabel?: string | null;
+  /** Set true to display a clean "Coming Soon" page instead of the full blog */
+  comingSoon?: boolean;
+  /** Optional note shown on the Coming Soon page. Use null if none. */
+  comingSoonNote?: string | null;
   /** Flexible blog content — add as many sections as you want! */
   blog: {
     sections: ProjectBlogSection[];

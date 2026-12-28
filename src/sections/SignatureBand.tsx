@@ -41,7 +41,7 @@ export function SignatureBand() {
           <p
             data-signature-word
             style={{ fontFamily: "'Inter Tight', sans-serif" }}
-            className="inline-flex select-none items-start justify-center text-[clamp(3.6rem,18vw,16.5rem)] leading-[0.88] font-bold tracking-[-0.06em] whitespace-nowrap text-white will-change-transform"
+            className="inline-flex select-none items-start justify-center text-[clamp(2.35rem,14.5vw,16.5rem)] leading-[0.88] font-bold tracking-[-0.06em] whitespace-nowrap text-white will-change-transform"
           >
             <span>Robotics</span>
             <sup

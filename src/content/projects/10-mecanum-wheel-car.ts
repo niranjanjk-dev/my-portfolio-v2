@@ -15,6 +15,10 @@ const project: ProjectDefinition = {
     'Engineered an omnidirectional Mecanum wheel car with independent wheel control for holonomic movement across tight spaces.',
   tags: ['Mecanum Wheels', 'Holonomic Drive', 'Motor Control', 'Robotics'],
   imageKeyword: 'mecanum',
+  videoUrl: "https://drive.google.com/file/d/1AfuaoYM2RZdyDAfEhVInFIndCZyLP1p6/view?usp=drive_link",
+  videoLabel: "Working Demo",
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

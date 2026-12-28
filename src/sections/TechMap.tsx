@@ -75,19 +75,19 @@ function NodeCard({ node }: { node: SkillNode }) {
   return (
     <article
       data-map-node
-      className="rounded-[14px] border border-white/14 bg-black p-5 transition-colors duration-300 hover:border-white/35"
+      className="rounded-[14px] border border-white/14 bg-black p-[clamp(0.95rem,3.8vw,1.25rem)] transition-colors duration-300 hover:border-white/35"
     >
       <p className="font-sans text-[10px] font-medium tracking-[0.16em] text-white/40 uppercase">
         {node.category}
       </p>
 
-      <div className="my-3 h-px w-full bg-white/12" />
+      <div className="my-2.5 h-px w-full bg-white/12 sm:my-3" />
 
       <ul className="space-y-1">
         {node.skills.map((skill) => (
           <li
             key={skill}
-            className="font-display text-[16px] leading-[1.3] font-medium tracking-[-0.015em] text-white sm:text-[17px]"
+            className="font-display text-[clamp(0.92rem,3.8vw,1.0625rem)] leading-[1.3] font-medium tracking-[-0.015em] text-white"
           >
             {skill}
           </li>
@@ -138,11 +138,11 @@ export default function TechMap() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/15 bg-black py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/15 bg-black py-16 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8">
-        <div className="mb-14 sm:mb-16">
-          <h2 className="font-['Inter_Tight',sans-serif] text-[clamp(2.5rem,7vw,5.25rem)] leading-[0.92] font-bold tracking-[-0.045em] text-white">
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8">
+        <div className="mb-10 sm:mb-16">
+          <h2 className="select-none font-['Inter_Tight',sans-serif] text-[clamp(2.15rem,10.8vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.055em] text-white">
             Technical Skills
           </h2>
         </div>
@@ -204,13 +204,18 @@ export default function TechMap() {
           ))}
         </div>
 
-        {/* Mobile / Tablet */}
+        {/* Mobile / Tablet: Clean vertical circuit chain */}
         <div className="lg:hidden">
           {SKILL_NODES.map((node, idx) => (
             <div key={node.id}>
               <NodeCard node={node} />
               {idx < SKILL_NODES.length - 1 && (
-                <div className="mx-auto h-10 w-px bg-white/20" aria-hidden="true" />
+                <div
+                  className="mx-auto flex h-8 w-px flex-col items-center justify-center bg-white/20"
+                  aria-hidden="true"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+                </div>
               )}
             </div>
           ))}

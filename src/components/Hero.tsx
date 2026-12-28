@@ -165,14 +165,14 @@ export function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-black pt-[82px]"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-black pt-[clamp(62px,15vw,82px)]"
     >
       {/* Main split hero area */}
       <div className="relative flex flex-1 items-center">
-        <div className="relative z-20 mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 pt-10 pb-28 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-6 lg:pb-24">
+        <div className="relative z-20 mx-auto grid w-full max-w-[1440px] items-center gap-7 px-4 pt-10 pb-[clamp(5.5rem,18vw,7rem)] sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-6 lg:pb-24">
           {/* Left: Clean Swiss neo-grotesque headline */}
           <div className="lg:col-span-7">
-            <h1 className="font-display text-[clamp(2.35rem,4.6vw,4.15rem)] leading-[1.06] font-medium tracking-[-0.035em] text-white">
+            <h1 className="font-display text-[clamp(1.85rem,7.8vw,4.15rem)] leading-[1.06] font-medium tracking-[-0.035em] text-white">
               {headlineLines.map((line) => (
                 <span key={line} className="block overflow-hidden pb-[0.06em]">
                   <span
@@ -187,10 +187,10 @@ export function Hero() {
           </div>
 
           {/* Right: Editorial monochrome #151515 media card with auto-extracted caption */}
-          <div className="relative z-20 w-full max-w-[440px] justify-self-center lg:col-span-5 lg:w-[440px] lg:translate-y-12 lg:justify-self-end">
+          <div className="relative z-20 w-full max-w-[min(100%,440px)] justify-self-center lg:col-span-5 lg:w-[440px] lg:translate-y-12 lg:justify-self-end">
             <div
               data-hero-card
-              className="group relative h-[430px] w-full overflow-hidden rounded-2xl bg-[#151515] will-change-transform sm:h-[460px]"
+              className="group relative h-[clamp(230px,62vw,440px)] w-full overflow-hidden rounded-2xl bg-[#151515] will-change-transform lg:h-[460px]"
             >
               {heroImages.length > 0 ? (
                 <>
@@ -262,18 +262,18 @@ export function Hero() {
         <div
           data-hero-marquee
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-[13%] z-10 overflow-hidden bg-white py-2.5 text-black will-change-transform"
+          className="absolute inset-x-0 bottom-[clamp(1.5rem,6vh,4.5rem)] z-10 overflow-hidden bg-white py-[clamp(0.4rem,1.5vw,0.625rem)] text-black will-change-transform lg:bottom-[13%]"
         >
           <div className="animate-hero-marquee flex w-max items-center">
             {[0, 1].map((dup) => (
               <div
                 key={dup}
-                className="flex shrink-0 items-center gap-16 pr-16 sm:gap-24 sm:pr-24"
+                className="flex shrink-0 items-center gap-12 pr-12 sm:gap-24 sm:pr-24"
               >
                 {portfolio.hero.tickerItems.map((item) => (
                   <span
                     key={`${dup}-${item}`}
-                    className="font-grotesk text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap sm:text-[17px]"
+                    className="font-grotesk text-[clamp(0.78rem,3.4vw,1.0625rem)] font-semibold tracking-[-0.01em] whitespace-nowrap"
                   >
                     {item}
                   </span>

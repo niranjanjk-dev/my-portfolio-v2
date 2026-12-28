@@ -43,69 +43,89 @@ export default function About() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
-      // Reusable helper: smooth ease-in-out vertical parallax depth
-      const parallax = (selector: string, distance: number, lag = 1.25) => {
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        isMobile: '(max-width: 1023px)',
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as {
+          isDesktop: boolean;
+          isMobile: boolean;
+        };
+
+        // Reusable helper: smooth ease-in-out vertical parallax depth
+        const parallax = (selector: string, distance: number, lag = 1.25) => {
+          gsap.fromTo(
+            selector,
+            { y: distance },
+            {
+              y: -distance,
+              ease: 'power1.inOut',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: lag,
+              },
+            }
+          );
+        };
+
+        // Stronger parallax on side-by-side desktop; gentle on stacked mobile to avoid overlap
+        if (isDesktop) {
+          parallax('[data-about-headline]', 150, 1.15);
+          parallax('[data-about-mid]', 100, 1.3);
+          parallax('[data-about-photo]', 50, 1.45);
+        } else {
+          parallax('[data-about-headline]', 24, 1.15);
+          parallax('[data-about-mid]', 16, 1.3);
+          parallax('[data-about-photo]', 14, 1.45);
+        }
+
+        // Subtle inner-frame vertical drift (constant scale, no zoom animation)
         gsap.fromTo(
-          selector,
-          { y: distance },
+          '[data-about-photo-inner]',
+          { yPercent: -3 },
           {
-            y: -distance,
-            ease: 'power1.inOut',
+            yPercent: 3,
+            ease: 'sine.inOut',
             scrollTrigger: {
               trigger: section,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: lag,
+              scrub: 1.4,
             },
           }
         );
-      };
 
-      // 3 distinct depth layers with slightly varied catch-up lag for organic feel
-      parallax('[data-about-headline]', 150, 1.15); // Fast foreground
-      parallax('[data-about-mid]', 100, 1.3);       // Mid layer
-      parallax('[data-about-photo]', 50, 1.45);     // Slow background
-
-      // Subtle inner-frame vertical drift (constant scale, no zoom animation)
-      gsap.fromTo(
-        '[data-about-photo-inner]',
-        { yPercent: -3 },
-        {
-          yPercent: 3,
-          ease: 'sine.inOut',
+        gsap.from('[data-about-tile]', {
+          y: 30,
+          scale: 0.92,
+          opacity: 0,
+          duration: 0.95,
+          stagger: 0.09,
+          ease: 'expo.out',
           scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.4,
+            trigger: '[data-about-tiles]',
+            start: 'top 86%',
+            once: true,
           },
-        }
-      );
+        });
+      },
+      sectionRef
+    );
 
-      gsap.from('[data-about-tile]', {
-        y: 30,
-        scale: 0.92,
-        opacity: 0,
-        duration: 0.95,
-        stagger: 0.09,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: '[data-about-tiles]',
-          start: 'top 86%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/15 bg-black py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/15 bg-black py-16 sm:py-24 lg:py-32"
     >
       {/* Container spans top + marquee + bottom so layout never overlaps */}
       <div className="relative mx-auto w-full max-w-[1440px]">
@@ -115,7 +135,7 @@ export default function About() {
             data-about-photo
             className="relative z-20 px-5 pb-10 will-change-transform sm:px-8 lg:col-span-6 lg:row-span-3 lg:pb-0"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#151515] lg:aspect-auto lg:h-[740px]">
+            <div className="relative h-[clamp(280px,82vw,520px)] w-full overflow-hidden rounded-2xl bg-[#151515] lg:h-[740px]">
               {portraitSrc ? (
                 <img
                   data-about-photo-inner
@@ -137,17 +157,17 @@ export default function About() {
           </div>
 
           {/* Right Top: Headline (fast layer) + About paragraph & CONTACT pill (mid layer) */}
-          <div className="relative z-20 px-5 pb-10 sm:px-8 lg:col-span-6 lg:pt-8 lg:pb-10">
+          <div className="relative z-20 px-4 pb-8 sm:px-8 sm:pb-10 lg:col-span-6 lg:pt-8 lg:pb-10">
             <h2
               data-about-headline
-              className="max-w-xl font-display text-[clamp(1.7rem,2.8vw,2.55rem)] leading-[1.12] font-medium tracking-[-0.03em] text-white will-change-transform"
+              className="max-w-xl font-display text-[clamp(1.3rem,4.8vw,2.55rem)] leading-[1.12] font-medium tracking-[-0.03em] text-white will-change-transform"
             >
               Mechatronics engineer building autonomous systems, smart robots,
               and real-world control from scratch.
             </h2>
 
-            <div data-about-mid className="mt-6 will-change-transform">
-              <p className="max-w-lg font-sans text-sm leading-relaxed text-white/65 sm:text-[15px]">
+            <div data-about-mid className="mt-5 sm:mt-6 will-change-transform">
+              <p className="max-w-lg font-sans text-[clamp(0.84rem,3.5vw,0.95rem)] leading-relaxed text-white/65">
                 Undergraduate in Mechatronics at KPRIET (9.36 CGPA). Led Team
                 Alpha to 2nd Place at IIT Bombay Techfest 2026, represented our
                 team in the Top 22 globally at Bosch Future Mobility Challenge
@@ -178,7 +198,7 @@ export default function About() {
                   {aboutTickerItems.map((item) => (
                     <span
                       key={`${dup}-${item}`}
-                      className="font-grotesk text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap sm:text-[15px]"
+                      className="font-grotesk text-[clamp(0.75rem,3.2vw,0.9375rem)] font-semibold tracking-[-0.01em] whitespace-nowrap"
                     >
                       {item}
                     </span>
@@ -197,27 +217,27 @@ export default function About() {
               {/* Row 1: cols 1, 3, 5 */}
               <div
                 data-about-tile
-                className="col-start-1 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-br-none border border-white/10 bg-black px-2 text-center transition-colors hover:border-white/30"
+                className="col-start-1 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-br-none border border-white/10 bg-black p-1 text-center transition-colors hover:border-white/30 sm:px-2"
               >
-                <span className="font-display text-xs font-bold tracking-[-0.02em] text-white sm:text-sm md:text-base">
+                <span className="font-display text-[clamp(0.58rem,2.4vw,1rem)] leading-tight font-bold tracking-[-0.02em] text-white">
                   {credentialRowTop[0].label}
                 </span>
               </div>
 
               <div
                 data-about-tile
-                className="col-start-3 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-b-none border border-white/10 bg-black px-2 text-center transition-colors hover:border-white/30"
+                className="col-start-3 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-b-none border border-white/10 bg-black p-1 text-center transition-colors hover:border-white/30 sm:px-2"
               >
-                <span className="font-display text-xs font-bold tracking-[-0.02em] text-white sm:text-sm md:text-base">
+                <span className="font-display text-[clamp(0.58rem,2.4vw,1rem)] leading-tight font-bold tracking-[-0.02em] text-white">
                   {credentialRowTop[1].label}
                 </span>
               </div>
 
               <div
                 data-about-tile
-                className="col-start-5 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-bl-none border border-white/10 bg-black px-2 text-center transition-colors hover:border-white/30"
+                className="col-start-5 row-start-1 flex aspect-square flex-col items-center justify-center rounded-xl rounded-bl-none border border-white/10 bg-black p-1 text-center transition-colors hover:border-white/30 sm:px-2"
               >
-                <span className="font-display text-xs font-bold tracking-[-0.02em] text-white sm:text-sm md:text-base">
+                <span className="font-display text-[clamp(0.58rem,2.4vw,1rem)] leading-tight font-bold tracking-[-0.02em] text-white">
                   {credentialRowTop[2].label}
                 </span>
               </div>
@@ -225,18 +245,18 @@ export default function About() {
               {/* Row 2: cols 2, 4 */}
               <div
                 data-about-tile
-                className="col-start-2 row-start-2 flex aspect-square flex-col items-center justify-center rounded-xl rounded-t-none border border-white/10 bg-black px-2 text-center transition-colors hover:border-white/30"
+                className="col-start-2 row-start-2 flex aspect-square flex-col items-center justify-center rounded-xl rounded-t-none border border-white/10 bg-black p-1 text-center transition-colors hover:border-white/30 sm:px-2"
               >
-                <span className="font-display text-xs font-bold tracking-[-0.02em] text-white sm:text-sm md:text-base">
+                <span className="font-display text-[clamp(0.58rem,2.4vw,1rem)] leading-tight font-bold tracking-[-0.02em] text-white">
                   {credentialRowBottom[0].label}
                 </span>
               </div>
 
               <div
                 data-about-tile
-                className="col-start-4 row-start-2 flex aspect-square flex-col items-center justify-center rounded-xl rounded-t-none border border-white/10 bg-black px-2 text-center transition-colors hover:border-white/30"
+                className="col-start-4 row-start-2 flex aspect-square flex-col items-center justify-center rounded-xl rounded-t-none border border-white/10 bg-black p-1 text-center transition-colors hover:border-white/30 sm:px-2"
               >
-                <span className="font-display text-xs font-bold tracking-[-0.02em] text-white sm:text-sm md:text-base">
+                <span className="font-display text-[clamp(0.58rem,2.4vw,1rem)] leading-tight font-bold tracking-[-0.02em] text-white">
                   {credentialRowBottom[1].label}
                 </span>
               </div>

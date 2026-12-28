@@ -50,7 +50,11 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleBackToWork = () => {
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
     window.location.hash = '';
     setRoute({ view: 'home' });
     requestAnimationFrame(() => {
@@ -69,11 +73,11 @@ export function App() {
             <main>
               {route.view === 'project' ? (
                 <Suspense fallback={<SectionFallback />}>
-                  <ProjectBlog projectId={route.id} onBack={handleBackToWork} />
+                  <ProjectBlog projectId={route.id} onBack={handleBack} />
                 </Suspense>
               ) : route.view === 'gallery' ? (
                 <Suspense fallback={<SectionFallback />}>
-                  <GalleryPage onBack={handleBackToWork} />
+                  <GalleryPage onBack={handleBack} />
                 </Suspense>
               ) : (
                 <>

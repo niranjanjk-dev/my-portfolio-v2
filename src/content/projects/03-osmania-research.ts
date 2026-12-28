@@ -15,6 +15,10 @@ const project: ProjectDefinition = {
   tags: ['Sensor Fusion', 'Control Systems', 'Closed-Loop TENS', 'Research'],
   imageKeyword: 'osmania-university',
   heroFallbackKeyword: 'osmania-university',
+  videoUrl: null,
+  videoLabel: null,
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

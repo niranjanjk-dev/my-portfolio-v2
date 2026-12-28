@@ -15,6 +15,10 @@ const project: ProjectDefinition = {
     'Built a connected water flow control system featuring live mobile telemetry for remote monitoring and automated regulation.',
   tags: ['IoT', 'Mobile Telemetry', 'Flow Sensing', 'Automation'],
   imageKeyword: 'water-flow',
+  videoUrl: 'https://drive.google.com/file/d/12bUirjdyZ9fZ3pzyZRMTo2nTjUkaP6ga/view?usp=drive_link',
+  videoLabel: 'Working Demo',
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

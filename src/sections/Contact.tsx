@@ -28,9 +28,9 @@ export default function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="border-t border-white/15 bg-black pt-24 pb-12 sm:pt-32"
+      className="border-t border-white/15 bg-black pt-16 pb-10 sm:pt-24 sm:pb-12 lg:pt-32"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left: Humble, approachable message + direct links */}
           <div className="lg:col-span-7">
@@ -43,14 +43,14 @@ export default function Contact() {
 
             <h2
               data-contact-reveal
-              className="mt-4 font-['Inter_Tight',sans-serif] text-[clamp(2.5rem,6vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white"
+              className="mt-4 font-['Inter_Tight',sans-serif] text-[clamp(1.85rem,7.8vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white"
             >
               {portfolio.contact.headline} {portfolio.contact.headlineAccent}.
             </h2>
 
             <p
               data-contact-reveal
-              className="mt-6 max-w-xl font-sans text-base leading-relaxed text-white/65"
+              className="mt-5 max-w-xl font-sans text-[clamp(0.875rem,3.6vw,1rem)] leading-relaxed text-white/65 sm:mt-6"
             >
               {portfolio.contact.subcopy}
             </p>
@@ -81,10 +81,10 @@ export default function Contact() {
               </a>
 
               <div className="flex items-center justify-between gap-4 py-4">
-                <span className="text-[11px] tracking-[0.12em] text-white/45 uppercase">
+                <span className="shrink-0 text-[11px] tracking-[0.12em] text-white/45 uppercase">
                   Socials
                 </span>
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center justify-end gap-4 sm:gap-5">
                   {portfolio.contact.socials
                     .filter((s) => s.label !== 'Call')
                     .map((social) => (
@@ -105,7 +105,7 @@ export default function Contact() {
 
           {/* Right: Compact polite Cal.com card opening Cal.com booking page */}
           <div data-contact-reveal className="lg:col-span-5">
-            <div className="rounded-[14px] border border-white/14 bg-[#0d0d0d] p-7 sm:p-9">
+            <div className="rounded-[14px] border border-white/14 bg-[#0d0d0d] p-[clamp(1.25rem,5vw,2.25rem)]">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-sans text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">
                   Cal.com
@@ -115,7 +115,7 @@ export default function Contact() {
                 </span>
               </div>
 
-              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.025em] text-white">
+              <h3 className="mt-5 font-display text-[clamp(1.25rem,5vw,1.5rem)] font-medium tracking-[-0.025em] text-white">
                 Want to have a quick chat?
               </h3>
 
@@ -148,7 +148,7 @@ export default function Contact() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-20 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-8 font-sans text-xs tracking-[0.08em] text-white/45 uppercase sm:flex-row sm:items-center">
+        <footer className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-8 font-sans text-xs tracking-[0.08em] text-white/45 uppercase sm:mt-20 sm:flex-row sm:items-center">
           <span>
             © {new Date().getFullYear()} {portfolio.brand.name}
           </span>

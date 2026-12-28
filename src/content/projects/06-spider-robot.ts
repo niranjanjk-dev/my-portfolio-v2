@@ -15,6 +15,11 @@ const project: ProjectDefinition = {
     'Actively developing a 4-legged spider robot for RL-based gait generation; mechanical assembly complete.',
   tags: ['Robotics', 'Reinforcement Learning', 'Mechanical Assembly'],
   imageKeyword: 'spider-robot',
+  videoUrl: null,
+  videoLabel: null,
+  comingSoon: true,
+  comingSoonNote:
+    'Mechanical assembly is complete — RL locomotion testing, build log, photos, and demo video are coming soon.',
   blog: {
     sections: [
       {

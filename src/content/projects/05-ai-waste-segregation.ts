@@ -15,6 +15,10 @@ const project: ProjectDefinition = {
   tags: ['TensorFlow', 'Google Cloud', 'IoT', 'Automation'],
   imageKeyword: 'ai-waste',
   heroFallbackKeyword: 'autonomous-vehicle',
+  videoUrl: null,
+  videoLabel: null,
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

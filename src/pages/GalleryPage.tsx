@@ -28,9 +28,9 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
   return (
     <section
       ref={containerRef}
-      className="min-h-screen bg-black pt-[124px] pb-28 text-white"
+      className="min-h-screen bg-black pt-[104px] pb-20 text-white sm:pt-[124px] sm:pb-28"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
         <div data-gallery-reveal>
           <button
             type="button"
@@ -42,23 +42,23 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
           </button>
         </div>
 
-        <header className="mt-8 border-b border-white/15 pb-12">
+        <header className="mt-8 border-b border-white/15 pb-10 sm:pb-12">
           <h1
             data-gallery-reveal
-            className="font-['Inter_Tight',sans-serif] text-[clamp(2.8rem,9vw,7.5rem)] leading-[0.9] font-bold tracking-[-0.05em] text-white"
+            className="font-['Inter_Tight',sans-serif] text-[clamp(2.15rem,9.5vw,7.5rem)] leading-[0.9] font-bold tracking-[-0.05em] text-white"
           >
             Project Gallery
           </h1>
           <p
             data-gallery-reveal
-            className="mt-5 max-w-xl font-sans text-sm leading-relaxed text-white/65 sm:text-base"
+            className="mt-4 max-w-xl font-sans text-[clamp(0.85rem,3.6vw,1rem)] leading-relaxed text-white/65 sm:mt-5"
           >
             Every autonomous vehicle, robot, research internship, and hardware
             prototype — click any project to read its full experience blog.
           </p>
         </header>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-14 sm:gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {ALL_PROJECTS.map((project) => {
             const imgSrc = getProjectCover(project);
             const pill = project.badge ?? project.status;
@@ -71,7 +71,7 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
               >
                 <a
                   href={`#/work/${project.id}`}
-                  className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#151515]"
+                  className="relative aspect-[4/3] max-h-[clamp(200px,56vw,340px)] w-full overflow-hidden rounded-xl bg-[#151515] sm:max-h-none"
                 >
                   {imgSrc ? (
                     <img

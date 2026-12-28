@@ -16,6 +16,10 @@ const project: ProjectDefinition = {
   tags: ['Autonomous Vehicle', 'Team Lead', 'Embedded Systems', 'Navigation'],
   imageKeyword: 'iit-bombay',
   heroFallbackKeyword: 'iit-bombay',
+  videoUrl: "https://drive.google.com/file/d/1HgWIvKeiAB9NrdMqP6NgoPHJOdLzHVhG/view?usp=sharing",
+  videoLabel: "Working Video",
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

@@ -5,10 +5,8 @@ Drop your certificate images into this folder — they are automatically compres
 ## Matching Filenames
 Include the certificate's `imageKeyword` in the filename:
 - `ros-2.jpg` → **ROS 2 Foundations**
-- `google-cloud.jpg` → **Google Cloud Compute Foundations**
 - `essentials-automation.jpg` → **Certified Essentials Automation Professional**
-- `automation-developer.jpg` → **Automation Developer Start**
-- `fusion-360.jpg` → **Autodesk Fusion 360 Skills Bundle**
+- `fusion-360-01.jpg`, `fusion-360-02.jpg`, `fusion-360-03.jpg`... → **Autodesk Fusion 360 Skills Bundle** *(automatically becomes a carousel with `←` / `→` arrows!)*
 - `robotic-os.jpg` → **Robotic OS Certification**
 
-To add a new certificate, append one entry to `src/content/certifications.ts` and drop its image here.
+To add a new certificate, append one entry to `src/content/certifications.ts` and drop its image(s) here.

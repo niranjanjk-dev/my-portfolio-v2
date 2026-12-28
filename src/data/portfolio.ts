@@ -173,16 +173,16 @@ export const portfolio = {
       title: 'Bosch Future Mobility Challenge',
       organization: 'Global Pre-Finals · Romania',
       category: 'Global Competition',
-      role: 'Core Team Member & System Integration',
+      role: 'Localization, Sign Detection & Dashboard',
       period: 'May 2026',
       badge: 'Top 22 / 156',
       summary:
         'Selected in the top 22 out of 156 international teams globally; traveled to Romania to represent the team in the global pre-finals.',
       highlights: [
-        'Developed the autonomous vehicle software stack (Raspberry Pi, C++, Python) for real-time lane detection, obstacle avoidance, and sign recognition.',
+        'Built real-time vehicle localization, traffic sign detection, and the live monitoring dashboard on Raspberry Pi (C++, Python).',
         'Delivered end-to-end hardware-software integration for track-ready reliability.',
       ],
-      tags: ['Raspberry Pi', 'C++', 'Python', 'System Integration'],
+      tags: ['Localization', 'Sign Detection', 'Dashboard', 'Raspberry Pi'],
       link: '#/work/bosch-fmc',
       blog: {
         overview:
@@ -296,11 +296,11 @@ export const portfolio = {
       tags: ['Robotics', 'RL', 'Mechanical Assembly'],
     },
     {
-      title: 'IoT Safety Wearable',
+      title: 'IoT Upper-Arm Safety Wearable',
       status: 'Prototype',
       description:
-        'Real-time hazard detection wearable integrating gas, pressure, pulse, and IMU sensors with a live status display.',
-      tags: ['Sensor Fusion', 'IMU', 'IoT'],
+        'Upper-arm hazard detection prototype (worn between shoulder and elbow; not a commercial product) integrating gas, pressure, pulse, and IMU sensors with a live status display.',
+      tags: ['Upper-Arm Wearable', 'Sensor Fusion', 'IMU'],
     },
     {
       title: 'Hardware & Automation Suite',

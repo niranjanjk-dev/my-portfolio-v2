@@ -15,6 +15,10 @@ const project: ProjectDefinition = {
     'Developed a compact voice-activated home automation setup using the VC-02 offline speech recognition module.',
   tags: ['VC-02 Module', 'Voice Control', 'Embedded Systems', 'Automation'],
   imageKeyword: 'home-automation',
+  videoUrl: "https://drive.google.com/file/d/1ndmQRj0cSTPvW3xMcUujiF2HmAiEkHVw/view?usp=drive_link",
+  videoLabel: "Working Demo",
+  comingSoon: false,
+  comingSoonNote: null,
   blog: {
     sections: [
       {

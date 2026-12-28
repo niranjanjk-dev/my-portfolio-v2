@@ -76,7 +76,7 @@ function WorkCard({ project, imageSrc, aspectClass }: WorkCardProps) {
           onMouseMove={handleMouseMove}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className={`relative w-full cursor-none overflow-hidden rounded-xl bg-[#141414] ${aspectClass}`}
+          className={`relative max-h-[clamp(240px,68vw,520px)] w-full cursor-pointer overflow-hidden rounded-xl bg-[#141414] lg:max-h-none lg:cursor-none ${aspectClass}`}
         >
           {imageSrc ? (
             <>
@@ -104,10 +104,18 @@ function WorkCard({ project, imageSrc, aspectClass }: WorkCardProps) {
             </div>
           )}
 
-          {/* Center crisp white category strip revealed on hover */}
+          {/* Mobile subtle category pill (since touch devices don't hover) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-1/2 z-20 -translate-y-1/2 scale-y-0 bg-white py-1.5 text-center font-grotesk text-[13px] font-semibold tracking-[-0.01em] text-black opacity-0 transition-all duration-300 ease-out group-hover:scale-y-100 group-hover:opacity-100"
+            className="pointer-events-none absolute top-3 left-3 z-20 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-sans text-[10px] font-medium tracking-[0.06em] text-white/90 uppercase backdrop-blur-sm lg:hidden"
+          >
+            {project.category}
+          </div>
+
+          {/* Center crisp white category strip revealed on hover (desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 scale-y-0 bg-white py-1.5 text-center font-grotesk text-[13px] font-semibold tracking-[-0.01em] text-black opacity-0 transition-all duration-300 ease-out group-hover:scale-y-100 group-hover:opacity-100 lg:block"
           >
             {project.category}
           </div>
@@ -117,7 +125,7 @@ function WorkCard({ project, imageSrc, aspectClass }: WorkCardProps) {
             ref={cursorRef}
             aria-hidden="true"
             style={{ fontFamily: "'Archivo', sans-serif" }}
-            className="pointer-events-none absolute top-0 left-0 z-30 -translate-x-1/2 -translate-y-1/2 scale-75 rounded-full bg-white px-8 py-3 text-[1.2rem] leading-none font-extrabold tracking-[0.02em] text-black uppercase opacity-0 mix-blend-difference will-change-transform"
+            className="pointer-events-none absolute top-0 left-0 z-30 hidden -translate-x-1/2 -translate-y-1/2 scale-75 rounded-full bg-white px-8 py-3 text-[1.2rem] leading-none font-extrabold tracking-[0.02em] text-black uppercase opacity-0 mix-blend-difference will-change-transform lg:block"
           >
             View
           </span>
@@ -125,9 +133,9 @@ function WorkCard({ project, imageSrc, aspectClass }: WorkCardProps) {
       </a>
 
       {/* Rolling slot-machine caption + role/subtitle */}
-      <div className="mt-4">
+      <div className="mt-3.5 sm:mt-4">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="relative overflow-hidden font-display text-base leading-[1.2] font-medium tracking-[-0.015em] text-white sm:text-lg">
+          <h3 className="relative overflow-hidden font-display text-[clamp(0.95rem,4vw,1.125rem)] leading-[1.2] font-medium tracking-[-0.015em] text-white">
             <span className="block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
               {project.title}
             </span>
@@ -151,7 +159,7 @@ function WorkCard({ project, imageSrc, aspectClass }: WorkCardProps) {
           </span>
         </div>
 
-        <p className="mt-1.5 line-clamp-2 font-sans text-xs leading-relaxed text-white/60 sm:text-sm">
+        <p className="mt-1.5 line-clamp-2 font-sans text-[clamp(0.75rem,3.2vw,0.875rem)] leading-relaxed text-white/60">
           <span className="text-white/85">{project.role}</span> —{' '}
           {project.subtitle}
         </p>
@@ -192,15 +200,15 @@ export default function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/15 bg-black pt-14 pb-24 sm:pt-20 sm:pb-32"
+      className="relative overflow-hidden border-t border-white/15 bg-black pt-14 pb-20 sm:pt-20 sm:pb-32"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
-        <h2 className="select-none font-['Inter_Tight',sans-serif] text-[clamp(2.8rem,11.2vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.055em] text-white">
+        <h2 className="select-none font-['Inter_Tight',sans-serif] text-[clamp(2.15rem,10.8vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.055em] text-white">
           Featured Works
         </h2>
       </div>
 
-      <div className="mx-auto mt-14 w-full max-w-[1440px] space-y-24 px-5 sm:mt-20 sm:space-y-32 sm:px-8">
+      <div className="mx-auto mt-10 w-full max-w-[1440px] space-y-16 px-4 sm:mt-20 sm:space-y-24 sm:px-8 lg:space-y-32">
         {/* Row 1: Intro + (01) left | (02) right */}
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
