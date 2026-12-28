@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts — Swiss Neo-Grotesque (Palmer® aesthetic) */
+  --font-display: "Inter", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-grotesk: "Inter", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* Core Dark Palette Tokens */
+  --color-surface: #070709;
+  --color-surface-elevated: #0e0e13;
+  --color-surface-muted: #14141b;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-ink: #f4f4f6;
+  --color-ink-secondary: #a1a1b2;
+  --color-ink-muted: #6e6e80;
+
+  /* Accent Tokens */
+  --color-accent: #7c9cff;
+  --color-accent-soft: #a5b8ff;
+  --color-accent-warm: #e6c8a2;
+
+  /* Layout Tokens */
+  --spacing-section: clamp(5rem, 11vw, 9rem);
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto; /* Handled by Lenis */
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-surface);
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  ::-moz-selection {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Lenis recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Utility classes for editorial typography & subtle grain */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section-padding {
+    padding-block: var(--spacing-section);
+  }
+
+  .glass-panel {
+    background: rgba(14, 14, 19, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .animate-hero-marquee {
+    animation: hero-marquee 42s linear infinite;
+  }
+
+  .animate-hero-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tech-beam-flow {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -40;
+    opacity: 0;
+  }
+}
+
+.animate-tech-beam {
+  animation: tech-beam-flow 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Ultra-subtle balanced analog film grain across black & gray surfaces (above preloader) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: soft-light;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}

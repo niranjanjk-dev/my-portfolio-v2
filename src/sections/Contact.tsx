@@ -1,0 +1,160 @@
+import { useEffect, useRef } from 'react';
+import { gsap } from '../lib/gsap';
+import { portfolio } from '../data/portfolio';
+
+export default function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-contact-reveal]', {
+        y: 32,
+        opacity: 0,
+        duration: 1.0,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="border-t border-white/15 bg-black pt-24 pb-12 sm:pt-32"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          {/* Left: Humble, approachable message + direct links */}
+          <div className="lg:col-span-7">
+            <p
+              data-contact-reveal
+              className="font-sans text-[11px] font-medium tracking-[0.16em] text-white/45 uppercase"
+            >
+              {portfolio.contact.eyebrow}
+            </p>
+
+            <h2
+              data-contact-reveal
+              className="mt-4 font-['Inter_Tight',sans-serif] text-[clamp(2.5rem,6vw,4.8rem)] leading-[0.98] font-bold tracking-[-0.045em] text-white"
+            >
+              {portfolio.contact.headline} {portfolio.contact.headlineAccent}.
+            </h2>
+
+            <p
+              data-contact-reveal
+              className="mt-6 max-w-xl font-sans text-base leading-relaxed text-white/65"
+            >
+              {portfolio.contact.subcopy}
+            </p>
+
+            {/* Clean horizontal contact details */}
+            <div
+              data-contact-reveal
+              className="mt-10 divide-y divide-white/12 border-y border-white/12 font-sans text-sm"
+            >
+              <a
+                href={`mailto:${portfolio.brand.email}`}
+                className="flex items-center justify-between gap-4 py-4 text-white/85 transition-colors hover:text-white"
+              >
+                <span className="text-[11px] tracking-[0.12em] text-white/45 uppercase">
+                  Email
+                </span>
+                <span className="truncate">{portfolio.brand.email}</span>
+              </a>
+
+              <a
+                href="tel:+916380177122"
+                className="flex items-center justify-between gap-4 py-4 text-white/85 transition-colors hover:text-white"
+              >
+                <span className="text-[11px] tracking-[0.12em] text-white/45 uppercase">
+                  Phone
+                </span>
+                <span>{portfolio.brand.phone}</span>
+              </a>
+
+              <div className="flex items-center justify-between gap-4 py-4">
+                <span className="text-[11px] tracking-[0.12em] text-white/45 uppercase">
+                  Socials
+                </span>
+                <div className="flex items-center gap-5">
+                  {portfolio.contact.socials
+                    .filter((s) => s.label !== 'Call')
+                    .map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-white/75 transition-colors hover:text-white"
+                      >
+                        {social.label} ↗
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Compact polite Cal.com card opening Cal.com booking page */}
+          <div data-contact-reveal className="lg:col-span-5">
+            <div className="rounded-[14px] border border-white/14 bg-[#0d0d0d] p-7 sm:p-9">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-sans text-[11px] font-medium tracking-[0.14em] text-white/45 uppercase">
+                  Cal.com
+                </span>
+                <span className="font-sans text-[11px] text-white/45">
+                  15 min · Casual chat
+                </span>
+              </div>
+
+              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.025em] text-white">
+                Want to have a quick chat?
+              </h3>
+
+              <p className="mt-3 font-sans text-sm leading-relaxed text-white/60">
+                If it&apos;s easier than email, feel free to pick a time that
+                suits you. Always happy to listen, learn from your perspective,
+                or talk about projects and internships.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3">
+                <a
+                  href={`${portfolio.contact.calUrl}?theme=dark`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-sans text-sm font-semibold text-black transition-transform duration-200 hover:scale-[1.02]"
+                >
+                  Schedule on Cal.com
+                  <span aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href={`mailto:${portfolio.brand.email}`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 font-sans text-xs font-medium tracking-[0.06em] text-white/80 uppercase transition-colors hover:border-white/60 hover:text-white"
+                >
+                  Or email me directly
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-20 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-8 font-sans text-xs tracking-[0.08em] text-white/45 uppercase sm:flex-row sm:items-center">
+          <span>
+            © {new Date().getFullYear()} {portfolio.brand.name}
+          </span>
+          <span>{portfolio.brand.location}</span>
+        </footer>
+      </div>
+    </section>
+  );
+}
