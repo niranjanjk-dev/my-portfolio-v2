@@ -1,9 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
 import { portfolio } from '../data/portfolio';
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [shareMenuOpen, setShareMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const siteUrl =
+    typeof window !== 'undefined' ? window.location.origin : 'https://niranjanjk.dev';
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(siteUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard blocked fallback
+    }
+  };
+
+  const handleShare = async () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: `${portfolio.brand.name} — Portfolio`,
+          text: `${portfolio.brand.name} · Mechatronics & Robotics`,
+          url: siteUrl,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
+      }
+    }
+    setShareMenuOpen((prev) => !prev);
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -99,6 +130,65 @@ export default function Contact() {
                       </a>
                     ))}
                 </div>
+              </div>
+
+              <div className="py-4">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="shrink-0 text-[11px] tracking-[0.12em] text-white/45 uppercase">
+                    Share
+                  </span>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyLink}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1 font-sans text-xs font-medium text-white/80 transition-colors hover:border-white hover:text-white active:scale-95"
+                    >
+                      {copied ? 'Copied ✓' : 'Copy Link'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1 font-sans text-xs font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-black active:scale-95"
+                    >
+                      Share Portfolio ↗
+                    </button>
+                  </div>
+                </div>
+
+                {shareMenuOpen && (
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `${portfolio.brand.name} — Portfolio: ${siteUrl}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-1 font-sans text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
+                    >
+                      WhatsApp ↗
+                    </a>
+                    <a
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+                        siteUrl
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-1 font-sans text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
+                    >
+                      LinkedIn ↗
+                    </a>
+                    <a
+                      href={`mailto:?subject=${encodeURIComponent(
+                        `${portfolio.brand.name} — Portfolio`
+                      )}&body=${encodeURIComponent(
+                        `Check out my portfolio: ${siteUrl}`
+                      )}`}
+                      className="rounded-full border border-white/15 px-3 py-1 font-sans text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
+                    >
+                      Email ↗
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>
