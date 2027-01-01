@@ -292,7 +292,7 @@ export const portfolio = {
       title: '4-Legged Spider Robot (RL Locomotion)',
       status: 'Ongoing',
       description:
-        'Actively developing a quadruped robot targeting Reinforcement Learning locomotion; mechanical assembly complete.',
+        'Actively developing a quadruped robot targeting Reinforcement Learning locomotion; mechanical assembly and servo horn fitment complete.',
       tags: ['Robotics', 'RL', 'Mechanical Assembly'],
     },
     {

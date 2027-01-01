@@ -380,7 +380,7 @@ export default function ProjectBlog({ projectId, onBack }: ProjectBlogProps) {
   const project = ALL_PROJECTS[projectIndex];
 
   const mediaItems = useMemo<MediaItem[]>(() => {
-    if (!project) return [];
+    if (!project || project.comingSoon) return [];
     const items: MediaItem[] = [];
     const images = getProjectImages(project);
 
@@ -512,10 +512,6 @@ export default function ProjectBlog({ projectId, onBack }: ProjectBlogProps) {
               </a>
             </div>
           </div>
-
-          {mediaItems.length > 0 && (
-            <ProjectGalleryMosaic media={mediaItems} title={project.title} />
-          )}
 
           <nav
             aria-label="Project navigation"

@@ -60,8 +60,12 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
 
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-14 sm:gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {ALL_PROJECTS.map((project) => {
-            const imgSrc = getProjectCover(project);
-            const pill = project.badge ?? project.status;
+            const imgSrc = project.comingSoon
+              ? undefined
+              : getProjectCover(project);
+            const pill = project.comingSoon
+              ? 'Coming Soon'
+              : (project.badge ?? project.status);
 
             return (
               <article
@@ -71,7 +75,11 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
               >
                 <a
                   href={`#/work/${project.id}`}
-                  className="relative aspect-[4/3] max-h-[clamp(200px,56vw,340px)] w-full overflow-hidden rounded-xl bg-[#151515] sm:max-h-none"
+                  className={`relative aspect-[4/3] max-h-[clamp(200px,56vw,340px)] w-full overflow-hidden rounded-[14px] sm:max-h-none ${
+                    imgSrc
+                      ? 'bg-[#151515]'
+                      : 'border border-white/14 bg-black transition-colors duration-300 group-hover:border-white/30'
+                  }`}
                 >
                   {imgSrc ? (
                     <img
@@ -81,12 +89,14 @@ export default function GalleryPage({ onBack }: GalleryPageProps) {
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                      <span className="font-display text-2xl font-medium text-white/25">
-                        {project.index}
+                      <span className="font-['Inter_Tight',sans-serif] text-xl font-bold tracking-[-0.03em] text-white/75 sm:text-2xl">
+                        {project.comingSoon ? 'Coming Soon' : project.index}
                       </span>
-                      <span className="mt-2 font-sans text-[10px] tracking-[0.1em] text-white/30 uppercase">
-                        src/assets/projects/{project.imageKeyword}-01.jpg
-                      </span>
+                      {project.comingSoon && (
+                        <span className="mt-2 font-sans text-[11px] tracking-[0.1em] text-white/40 uppercase">
+                          In Progress
+                        </span>
+                      )}
                     </div>
                   )}
                   {pill && (
